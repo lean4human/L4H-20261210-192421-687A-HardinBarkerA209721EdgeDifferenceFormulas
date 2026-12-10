@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-192421-687A-HardinBarkerA209721EdgeDifferenceFormulas",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, let $a(n)$ be one quarter of the number of $(n+1)\\times3$ arrays with entries in $\\{0,1,2\\}$ such that every adjacent $2\\times2$ subarray has four pairwise distinct signed clockwise edge differences. In a square whose top row is $p,q$ and bottom row is $r,s$, these differences are $q-p$, $s-q$, $r-s$ and $p-r$.\n\nShow that for every integer $n\\ge4$,\n$$\na(n)=a(n-1)+2a(n-2)-2a(n-3).\n$$\nShow also that the ordinary generating function is\n$$\nA(x)=\\sum_{n\\ge1}a(n)x^n=\\frac{x(3+x-5x^2)}{(1-x)(1-2x^2)}\n$$\nin $\\mathbb{Q}[[x]]$.",
+          "title": "Hardin–Barker recurrence and generating function for OEIS A209721",
+          "value": "The formulas determine the count at every height for a three-column array with a local signed-difference constraint."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，考虑元素取自 $\\{0,1,2\\}$ 的 $(n+1)\\times3$ 数组。要求每个由相邻行列构成的 $2\\times2$ 子数组，其四条边的顺时针有符号差两两不同。若方块的上行为 $p,q$，下行为 $r,s$，则这四个差依次为 $q-p$、$s-q$、$r-s$ 和 $p-r$。令 $a(n)$ 为满足条件的数组个数的四分之一。\n\n证明对每个整数 $n\\ge4$ 都有\n$$\na(n)=a(n-1)+2a(n-2)-2a(n-3).\n$$\n并证明其普通生成函数在 $\\mathbb{Q}[[x]]$ 中满足\n$$\nA(x)=\\sum_{n\\ge1}a(n)x^n=\\frac{x(3+x-5x^2)}{(1-x)(1-2x^2)}.\n$$",
+          "title": "Hardin–Barker 的 OEIS A209721 三列数组递推与生成函数",
+          "value": "这两条公式确定了在每个行数下，满足有符号边差条件的三列数组个数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin",
+          "Colin Barker"
+        ],
+        "locator": "OEIS A209721, revision 43 (15 July 2022), %N (array count), %O (offset 1,1) and both empirical %F formulas. The generating-function line credits Colin Barker on 23 March 2012.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin defined the array count. The recurrence line is unsigned in revision 43, and the generating-function line credits Colin Barker. The pinned TrureTuring theorem proves both formulas for the source arrays.",
+        "revision": "9638cb91be42a59445ec017797b81fb7a7c5b4e6",
+        "sha256": "4bf8b0bb043694b3107759f59c64b61bda70e671052483083d9ed4dca3114850"
+      },
+      "state": "preparing",
+      "target_digest": "074fadfe6c3cc84361bd6aaf3278efd056ef4c8cc2c638a68711328b6830d4f1"
+    }
+  }
 }
