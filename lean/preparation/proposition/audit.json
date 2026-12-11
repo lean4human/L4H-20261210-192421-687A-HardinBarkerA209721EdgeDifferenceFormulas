@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=1, the two-row array has exactly two adjacent squares. At every n≥1 there are n row gaps and two column gaps.",
+      "clause": "array-condition",
+      "conclusion": "IsA209721Array expresses exactly the admissible-array predicate by a universal quantifier and a four-element list with pairwise inequality.",
+      "definitions": "Fin (n + 1) indexes rows, Fin 3 indexes both columns and the entry alphabet, and the four signed differences follow the cycle p to q to s to r to p.",
+      "dependencies": "The predicate uses Mathlib matrices, finite indexing, integer subtraction and List.Pairwise. Every expression is defined from the literal array entries.",
+      "hypotheses": "The matrix always has the stated finite shape and entries 0, 1 or 2. Admissibility imposes the local four-distinct-differences condition at every adjacent square.",
+      "nonvacuity": "The OEIS first data value is three after division by four, and the registered upstream a_initial verifies the first three positive-index counts.",
+      "quantifiers": "For each positive integer n, every consecutive row gap i and column gap j is tested, and Pairwise requires inequality for every pair among the four edges.",
+      "scope_and_credit": "OEIS A209721 revision 43, %N line 157, defines the array count under R. H. Hardin’s name, with the offset at %O line 211.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The auxiliary count definition accepts n=0 as a total function. All source coefficient and recurrence indices are positive, so that auxiliary value is unused.",
+      "clause": "quarter-count",
+      "conclusion": "a209721 n is the exact rational quarter of the complete labelled-array count, preserving the one-quarter factor in the OEIS name.",
+      "definitions": "Nat.card counts the subtype of admissible matrices. Its natural cardinality is coerced to rationals before applying division by four.",
+      "dependencies": "The count uses the reviewed array predicate, finite matrix/subtype cardinality and the canonical natural-to-rational coercion followed by rational division.",
+      "hypotheses": "Rows and columns are fixed Fin indices, entries belong to Fin 3, and the subset is characterized by IsA209721Array.",
+      "nonvacuity": "The finite matrix space has 3^(3(n+1)) elements before filtering. The three initial values from the source and a_initial give nonzero admissible counts.",
+      "quantifiers": "For each source index n≥1, cardinality includes every matrix of the prescribed shape satisfying the square predicate.",
+      "scope_and_credit": "Hardin’s %N specifies one quarter of the array count. The labelled indexing captures the actual arrays and the source gives no additional quotient identification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=0 the recurrence relates a(4), a(3), a(2) and a(1). Every involved count is within the domain specified by the source offset.",
+      "clause": "recurrence",
+      "conclusion": "The first conjunct states equality with coefficients +1, +2 and −2 in exactly the order of the first empirical formula in the source.",
+      "definitions": "Every occurrence of a209721 uses the matrix cardinality definition. The predecessor terms n−1, n−2 and n−3 become m+3, m+2 and m+1.",
+      "dependencies": "This clause uses the literal a209721 count and rational addition, multiplication and subtraction. The fixed upstream result includes a_recurrence.",
+      "hypotheses": "The OEIS offset is one, so the first valid index for all three predecessors is four. There are no additional recurrence premises.",
+      "nonvacuity": "The natural quantifier contains every m≥0, including the first boundary index. All four terms refer to concretely defined finite counts.",
+      "quantifiers": "The substitution n=m+4 gives a bijection between natural m including zero and integer indices n≥4, covering the entire valid recurrence range.",
+      "scope_and_credit": "OEIS revision 43 %F line 178 is unsigned. Peterson’s dated %C line 166 calls the formula unestablished on 26 April 2020.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero has coefficient zero. Degree one has a(1) and starts the series, so the auxiliary n=0 array count contributes nothing.",
+      "clause": "series-coefficients",
+      "conclusion": "The predicate requires zero constant coefficient together with the exact literal count at every positive degree, which uniquely specifies the formal series by coefficients.",
+      "definitions": "PowerSeries ℚ represents formal series over rational coefficients. PowerSeries.coeff selects each degree and IsA209721Series specifies the entire coefficient sequence.",
+      "dependencies": "The clause uses the reviewed count and Mathlib’s rational PowerSeries and coefficient operations. Formal coefficients are sufficient for the statement.",
+      "hypotheses": "The source offset 1,1 fixes the beginning of the ordinary generating function. The array count supplies each coefficient at a positive degree.",
+      "nonvacuity": "The target also contains an explicit existence conjunct for a series satisfying these conditions. The registered result constructs it using PowerSeries.mk.",
+      "quantifiers": "For any rational formal power series A, degree zero is specified separately and every natural n with 1≤n has coefficient a209721 n.",
+      "scope_and_credit": "OEIS %O line 211 and Barker’s %F generating-function line 181 together determine the positive-index ordinary formal series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient at zero is fixed independently. Every positive natural degree is included by the predicate, including degree one.",
+      "clause": "series-existence",
+      "conclusion": "There exists a formal series with the source coefficient sequence, expressing the series occurrence on the left side of the generating identity.",
+      "definitions": "A genuine ordinary generating series with constant zero and a209721 n at each positive degree is the object quantified in the existence clause.",
+      "dependencies": "The existence obligation uses PowerSeries ℚ and IsA209721Series. In the pinned declaration result, lines 290–295 discharge it with PowerSeries.mk.",
+      "hypotheses": "The array count is a total rational-valued function on natural indices, and its source restriction provides the positive-degree coefficients.",
+      "nonvacuity": "Explicit existence guarantees that the universal implication in the final conjunct has a series satisfying its antecedent.",
+      "quantifiers": "The second conjunct asserts the existence of a rational formal series A with all coefficients specified by IsA209721Series.",
+      "scope_and_credit": "This mathematical existence is implicit in Barker’s ordinary generating-function assertion, OEIS revision 43 %F line 181, and preserves its formal meaning.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both sides of the product identity have constant coefficient zero. The numerator starts at degree one, in agreement with the source offset.",
+      "clause": "generating-identity",
+      "conclusion": "Multiplying the source rational expression by its denominator gives the stated equality A times (1−X)(1−2X²) = X(3+X−5X²). The unit property yields the equivalent quotient identity.",
+      "definitions": "PowerSeries.X is the formal indeterminate. The product has denominator factors 1−X and 1−2X² and numerator X(3+X−5X²), preserving each exponent and coefficient.",
+      "dependencies": "The expression uses the coefficient predicate and rational formal series multiplication and powers. The pinned result includes series_formula for every such A.",
+      "hypotheses": "The premise specifies exactly the ordinary generating series. Each denominator factor has constant coefficient one, so their product is a unit in the rational formal series ring.",
+      "nonvacuity": "The preceding existential conjunct provides a source series with the required coefficients. Thus the universal implication applies to that series.",
+      "quantifiers": "For every rational formal series A satisfying the exact coefficient predicate, the target requires the displayed product identity.",
+      "scope_and_credit": "Barker’s %F line 181 in revision 43 is explicitly credited on 23 March 2012. The statement is a formal identity for the source array count.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "01df8ef899f8c068fb56df3c409f2eecc5d43759d643e3df2a63bb6f557688d4",
+  "repository": "lean4human/L4H-20261210-192421-687A-HardinBarkerA209721EdgeDifferenceFormulas",
+  "reviewer_operation": "site-review-kktiI3t2O0OOlrDnrr3EfsJfmGGLHkri8OR5mbkYdLU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete original OEIS A209721 entry in revision 43 was checked from lines 145–215. The %N count, %O offset and both empirical %F formulas are present in the frozen manuscript and the Lean target. The signed edge list, all adjacent squares, rational division, recurrence index range, zero constant coefficient, positive coefficients, series existence and equivalent product identity are accounted for by the six anchored clauses. Hardin’s sequence attribution, the unsigned recurrence and Barker’s dated generating-function credit are supported by the archived original. Peterson’s and Beck’s additional comments have individual source coordinates in the related-question review. The fixed theorem result covers both published formulas for the exact literal count.",
+  "source_digest": "4bf8b0bb043694b3107759f59c64b61bda70e671052483083d9ed4dca3114850",
+  "target_id": "proposition"
+}

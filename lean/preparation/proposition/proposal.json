@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $a(n)$ be one quarter of the number of $(n+1)\\times3$ arrays with entries in $\\{0,1,2\\}$ such that every adjacent $2\\times2$ subarray has four pairwise distinct signed clockwise edge differences. In a square whose top row is $p,q$ and bottom row is $r,s$, these differences are $q-p$, $s-q$, $r-s$ and $p-r$.",
+      "id": "array-condition",
+      "lean_fragment": "def IsA209721Array {n : ℕ} (X : Matrix (Fin (n + 1)) (Fin 3) (Fin 3)) : Prop :=\n  ∀ (i : Fin n) (j : Fin 2),\n    [((X i.castSucc j.succ).val : ℤ) - ((X i.castSucc j.castSucc).val : ℤ),\n     ((X i.succ j.succ).val : ℤ) - ((X i.castSucc j.succ).val : ℤ),\n     ((X i.succ j.castSucc).val : ℤ) - ((X i.succ j.succ).val : ℤ),\n     ((X i.castSucc j.castSucc).val : ℤ) - ((X i.succ j.castSucc).val : ℤ)].Pairwise (· ≠ ·)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Rows and columns are labelled, and each admissible array is counted once. Edge differences are taken in $\\mathbb{Z}$ and the count is divided by four in $\\mathbb{Q}$.",
+      "id": "quarter-count",
+      "lean_fragment": "noncomputable def a209721 (n : ℕ) : ℚ :=\n  (Nat.card {X : (Matrix (Fin (n + 1)) (Fin 3) (Fin 3)) // IsA209721Array X} : ℚ) / 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every integer $n\\ge4$,\n$$\na(n)=a(n-1)+2a(n-2)-2a(n-3).\n$$",
+      "id": "recurrence",
+      "lean_fragment": "(∀ m : ℕ, a209721 (m + 4) = a209721 (m + 3) + 2 * a209721 (m + 2) - 2 * a209721 (m + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The displayed series has coefficient zero at degree zero and coefficient $a(n)$ at each positive degree $n$.",
+      "id": "series-coefficients",
+      "lean_fragment": "def IsA209721Series (A : PowerSeries ℚ) : Prop :=\n  PowerSeries.coeff 0 A = 0 ∧\n    ∀ n : ℕ, 1 ≤ n → PowerSeries.coeff n A = a209721 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A(x)=\\sum_{n\\ge1}a(n)x^n=\\frac{x(3+x-5x^2)}{(1-x)(1-2x^2)}",
+      "id": "series-existence",
+      "lean_fragment": "(∃ A : PowerSeries ℚ, IsA209721Series A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show also that the ordinary generating function is\n$$\nA(x)=\\sum_{n\\ge1}a(n)x^n=\\frac{x(3+x-5x^2)}{(1-x)(1-2x^2)}\n$$\nin $\\mathbb{Q}[[x]]$.",
+      "id": "generating-identity",
+      "lean_fragment": "(∀ A : PowerSeries ℚ, IsA209721Series A →\n    A * ((1 - PowerSeries.X) * (1 - 2 * PowerSeries.X ^ 2)) =\n      PowerSeries.X * (3 + PowerSeries.X - 5 * PowerSeries.X ^ 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9638cb91be42a59445ec017797b81fb7a7c5b4e6",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition defines the literal finite arrays and their rational quarter count, then asserts the full recurrence, the existence of the ordinary formal series, and the equivalent denominator-multiplied generating identity.",
+      "credit": "R. H. Hardin supplied the original sequence definition. Its first empirical recurrence is unsigned in revision 43. Colin Barker supplied the empirical generating function on 23 March 2012, and Richard Locke Peterson recorded the recurrence as unestablished on 26 April 2020. TrureTuring later registered a proof of both formulas.",
+      "motivation": "The OEIS entry asks for exact all-index formulas for the number of three-column arrays constrained by signed differences in every adjacent square. The formulas determine the count at every positive height.",
+      "statement": "For each integer $n\\ge 1$, let $a(n)$ be one quarter of the number of $(n+1)\\times3$ arrays with entries in $\\{0,1,2\\}$ such that every adjacent $2\\times2$ subarray has four pairwise distinct signed clockwise edge differences. In a square whose top row is $p,q$ and bottom row is $r,s$, these differences are $q-p$, $s-q$, $r-s$ and $p-r$.\n\nShow that for every integer $n\\ge4$,\n$$\na(n)=a(n-1)+2a(n-2)-2a(n-3).\n$$\nShow also that the ordinary generating function is\n$$\nA(x)=\\sum_{n\\ge1}a(n)x^n=\\frac{x(3+x-5x^2)}{(1-x)(1-2x^2)}\n$$\nin $\\mathbb{Q}[[x]]$.",
+      "title": "Hardin–Barker recurrence and generating function for OEIS A209721"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题忠实定义有限数组和有理数四分之一计数，并要求证明全部有效下标的递推、普通形式幂级数的存在性，以及分母交叉相乘后的等价生成函数恒等式。",
+      "credit": "R. H. Hardin 提出数列的计数定义，第 43 版的经验递推式未署名。Colin Barker 于 2012 年 3 月 23 日给出经验生成函数，Richard Locke Peterson 于 2020 年 4 月 26 日指出旧经验递推尚无定论。后续 TrureTuring 已登记完整证明。",
+      "motivation": "原始 OEIS 条目要求确定每个相邻方块的四条顺时针有符号边差两两不同的三列数组计数，两条经验公式给出全下标的计数规律。",
+      "statement": "对每个整数 $n\\ge 1$，考虑元素取自 $\\{0,1,2\\}$ 的 $(n+1)\\times3$ 数组。要求每个由相邻行列构成的 $2\\times2$ 子数组，其四条边的顺时针有符号差两两不同。若方块的上行为 $p,q$，下行为 $r,s$，则这四个差依次为 $q-p$、$s-q$、$r-s$ 和 $p-r$。令 $a(n)$ 为满足条件的数组个数的四分之一。\n\n证明对每个整数 $n\\ge4$ 都有\n$$\na(n)=a(n-1)+2a(n-2)-2a(n-3).\n$$\n并证明其普通生成函数在 $\\mathbb{Q}[[x]]$ 中满足\n$$\nA(x)=\\sum_{n\\ge1}a(n)x^n=\\frac{x(3+x-5x^2)}{(1-x)(1-2x^2)}.\n$$",
+      "title": "Hardin–Barker 的 OEIS A209721 三列数组递推与生成函数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-192421-687A-HardinBarkerA209721EdgeDifferenceFormulas",
+  "review_scope": {
+    "boundary_cases": "The source offset of one makes n=4 the first recurrence index and requires zero constant coefficient in the formal generating series. Every predecessor index is positive.",
+    "correspondence": {
+      "conclusion": "The target requires the full third-order recurrence, existence of the defined formal series, and its exact universal generating identity after multiplication by the denominator.",
+      "correspondence": "The source inequalities and signed differences agree with the matrix indices. The substitution n=m+4 preserves the entire index range. The series denominator is a unit, so the product identity and quotient form are equivalent.",
+      "definitions": "The frozen target uses finite indexed matrices, the explicit cyclic signed integer differences, a pairwise inequality test, rational quarter cardinality, and rational series coefficients.",
+      "hypotheses": "There is one local admissibility condition for every adjacent square, and the recurrence and ordinary series use precisely the positive source indices.",
+      "reviewer": "site-review-kktiI3t2O0OOlrDnrr3EfsJfmGGLHkri8OR5mbkYdLU",
+      "scope": "This target combines the two empirical %F formulas for the same literal count. The related dated %C comments are recorded separately with their original coordinates and proof coverage.",
+      "source_statement": "OEIS A209721 revision 43 dated 15 July 2022 has the original array definition at %N and offset at %O, with both empirical assertions recorded at %F lines 178 and 181."
+    },
+    "dependencies": "The frozen Target imports Mathlib. The complete proof is registered as the pinned HardinBarkerA209721EdgeDifferences.result with the same four definitions, up to identifier renaming.",
+    "domains": "The arrays use natural sizes with n≥1, three columns and entries 0,1,2. Edge subtraction occurs in ℤ, cardinality division in ℚ, and the ordinary series in ℚ[[x]].",
+    "nonvacuity": "The count is a finite subtype cardinality for each index. The source initial counts and the explicit existential series assertion ensure the target refers to concrete objects.",
+    "preparer": "site-publication-9638cb91be42a59445ec017797b81fb7a7c5b4e6",
+    "reviewer": "site-review-kktiI3t2O0OOlrDnrr3EfsJfmGGLHkri8OR5mbkYdLU",
+    "source_sha256": "4bf8b0bb043694b3107759f59c64b61bda70e671052483083d9ed4dca3114850",
+    "target_digest": "074fadfe6c3cc84361bd6aaf3278efd056ef4c8cc2c638a68711328b6830d4f1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin",
+      "Colin Barker"
+    ],
+    "locator": "OEIS A209721, revision 43 (15 July 2022), %N (array count), %O (offset 1,1) and both empirical %F formulas. The generating-function line credits Colin Barker on 23 March 2012.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin defined the array count. The recurrence line is unsigned in revision 43, and the generating-function line credits Colin Barker. The pinned TrureTuring theorem proves both formulas for the source arrays.",
+    "revision": "9638cb91be42a59445ec017797b81fb7a7c5b4e6",
+    "sha256": "4bf8b0bb043694b3107759f59c64b61bda70e671052483083d9ed4dca3114850"
+  },
+  "source_digest": "4bf8b0bb043694b3107759f59c64b61bda70e671052483083d9ed4dca3114850",
+  "sources": {
+    "README.md": {
+      "sha256": "4bf8b0bb043694b3107759f59c64b61bda70e671052483083d9ed4dca3114850"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Test the signed differences around each adjacent square.\ndef IsA209721Array {n : ℕ} (X : Matrix (Fin (n + 1)) (Fin 3) (Fin 3)) : Prop :=\n  ∀ (i : Fin n) (j : Fin 2),\n    [((X i.castSucc j.succ).val : ℤ) - ((X i.castSucc j.castSucc).val : ℤ),\n     ((X i.succ j.succ).val : ℤ) - ((X i.castSucc j.succ).val : ℤ),\n     ((X i.succ j.castSucc).val : ℤ) - ((X i.succ j.succ).val : ℤ),\n     ((X i.castSucc j.castSucc).val : ℤ) - ((X i.succ j.castSucc).val : ℤ)].Pairwise (· ≠ ·)\n\n-- Count all admissible arrays and divide by four in the rationals.\nnoncomputable def a209721 (n : ℕ) : ℚ :=\n  (Nat.card {X : (Matrix (Fin (n + 1)) (Fin 3) (Fin 3)) // IsA209721Array X} : ℚ) / 4\n\n-- The series starts at degree one.\ndef IsA209721Series (A : PowerSeries ℚ) : Prop :=\n  PowerSeries.coeff 0 A = 0 ∧\n    ∀ n : ℕ, 1 ≤ n → PowerSeries.coeff n A = a209721 n\n\ndef wishpool_target_prop : Prop :=\n  (∀ m : ℕ, a209721 (m + 4) = a209721 (m + 3) + 2 * a209721 (m + 2) - 2 * a209721 (m + 1)) ∧\n  (∃ A : PowerSeries ℚ, IsA209721Series A) ∧\n  (∀ A : PowerSeries ℚ, IsA209721Series A →\n    A * ((1 - PowerSeries.X) * (1 - 2 * PowerSeries.X ^ 2)) =\n      PowerSeries.X * (3 + PowerSeries.X - 5 * PowerSeries.X ^ 2))\n",
+    "state": "preparing",
+    "target_digest": "074fadfe6c3cc84361bd6aaf3278efd056ef4c8cc2c638a68711328b6830d4f1"
+  },
+  "target_id": "proposition"
+}

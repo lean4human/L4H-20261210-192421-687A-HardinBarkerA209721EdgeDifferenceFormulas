@@ -24,6 +24,30 @@
           "value": "这两条公式确定了在每个行数下，满足有符号边差条件的三列数组个数。"
         }
       },
+      "review": {
+        "boundary_cases": "The source offset of one makes n=4 the first recurrence index and requires zero constant coefficient in the formal generating series. Every predecessor index is positive.",
+        "correspondence": {
+          "conclusion": "The target requires the full third-order recurrence, existence of the defined formal series, and its exact universal generating identity after multiplication by the denominator.",
+          "correspondence": "The source inequalities and signed differences agree with the matrix indices. The substitution n=m+4 preserves the entire index range. The series denominator is a unit, so the product identity and quotient form are equivalent.",
+          "definitions": "The frozen target uses finite indexed matrices, the explicit cyclic signed integer differences, a pairwise inequality test, rational quarter cardinality, and rational series coefficients.",
+          "hypotheses": "There is one local admissibility condition for every adjacent square, and the recurrence and ordinary series use precisely the positive source indices.",
+          "reviewer": "site-review-kktiI3t2O0OOlrDnrr3EfsJfmGGLHkri8OR5mbkYdLU",
+          "scope": "This target combines the two empirical %F formulas for the same literal count. The related dated %C comments are recorded separately with their original coordinates and proof coverage.",
+          "source_statement": "OEIS A209721 revision 43 dated 15 July 2022 has the original array definition at %N and offset at %O, with both empirical assertions recorded at %F lines 178 and 181."
+        },
+        "dependencies": "The frozen Target imports Mathlib. The complete proof is registered as the pinned HardinBarkerA209721EdgeDifferences.result with the same four definitions, up to identifier renaming.",
+        "domains": "The arrays use natural sizes with n≥1, three columns and entries 0,1,2. Edge subtraction occurs in ℤ, cardinality division in ℚ, and the ordinary series in ℚ[[x]].",
+        "evidence": {
+          "audit_sha256": "62d3115636f8908d4ca9899b4a59164982282594fcf81a0e45bcb38257096fcd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "01df8ef899f8c068fb56df3c409f2eecc5d43759d643e3df2a63bb6f557688d4"
+        },
+        "nonvacuity": "The count is a finite subtype cardinality for each index. The source initial counts and the explicit existential series assertion ensure the target refers to concrete objects.",
+        "preparer": "site-publication-9638cb91be42a59445ec017797b81fb7a7c5b4e6",
+        "reviewer": "site-review-kktiI3t2O0OOlrDnrr3EfsJfmGGLHkri8OR5mbkYdLU",
+        "source_sha256": "4bf8b0bb043694b3107759f59c64b61bda70e671052483083d9ed4dca3114850",
+        "target_digest": "074fadfe6c3cc84361bd6aaf3278efd056ef4c8cc2c638a68711328b6830d4f1"
+      },
       "source": {
         "authors": [
           "R. H. Hardin",
@@ -35,7 +59,7 @@
         "revision": "9638cb91be42a59445ec017797b81fb7a7c5b4e6",
         "sha256": "4bf8b0bb043694b3107759f59c64b61bda70e671052483083d9ed4dca3114850"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "074fadfe6c3cc84361bd6aaf3278efd056ef4c8cc2c638a68711328b6830d4f1"
     }
   }
